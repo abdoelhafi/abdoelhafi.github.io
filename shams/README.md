@@ -8,6 +8,13 @@ Static site: no server, no API key, no build step. Works worldwide where buildin
     npm test                    # engine tests, offline
     node tools/validate.mjs 33.588 -7.633 100   # accuracy check on real buildings, needs network
 
+## Two versions
+
+- `/shams/`: the detailed version. Tap a wall, see ranges and a month-by-hour chart.
+- `/shams/easy/`: for people who are not comfortable with maps or apps. Four plain questions (building, what the window looks onto, floor, balcony), then the view from the window with the sun moving across it.
+
+Both use the same engine and the same link format, so a link from one opens in the other. The easy version does not support adding missing buildings or sun observations. In it the window is placed at the middle of the longest wall on the chosen side.
+
 ## How it works
 
 1. `lib/tiles.js` reads building footprints and floor counts from Overture Maps tiles.
