@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shams: direct sun for any flat</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tap a building, choose the floor, and see how many hours of direct sun a flat gets.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23213547'/><circle cx='16' cy='16' r='8' fill='%23f2a81d'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;650&display=swap">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="panel">
+  <header><b class="logo">Shams <span lang="ar">شمس</span></b><nav id="langs" aria-label="Language"></nav></header>
+  <section id="intro"><h1 data-t="title"></h1><p data-t="lead"></p></section>
+  <form id="search" role="search"><input id="q" type="search" autocomplete="off" enterkeyhint="search"><button data-t="go"></button></form>
+  <button id="locate" class="link" type="button" data-t="locate"></button>
+  <ul id="places" hidden></ul>
+  <p id="msg" role="status" hidden></p>
+  <div id="flat" hidden>
+    <section class="where"><p id="face"></p><input id="dir" type="range" min="0" max="355" step="5" hidden></section>
+    <section class="row"><h2 id="fl" data-t="floor"></h2><div class="step" role="group" aria-labelledby="fl"><button id="f-" type="button" aria-label="−">−</button><output id="floor"></output><button id="f+" type="button" aria-label="+">+</button></div></section>
+    <section id="result" aria-live="polite"></section>
+    <section id="ask" class="ask"></section>
+    <section id="calendar"></section>
+    <details><summary data-t="cover"></summary><div class="seg" id="cover"></div></details>
+    <details><summary data-t="obs"></summary><p data-t="obsq"></p><input type="datetime-local" id="when"><div class="seg" id="seen"><button type="button" data-s="1" data-t="yes"></button><button type="button" data-s="0" data-t="no"></button></div><p id="obsmsg" role="status"></p></details>
+    <details id="missing"><summary data-t="miss"></summary><button type="button" id="add" data-t="add"></button></details>
+    <p class="end"><button type="button" id="share" class="main" data-t="share"></button><button type="button" id="reset" class="link" data-t="reset"></button></p>
+    <p class="note" data-t="note"></p>
+  </div>
+</main>
+<div id="map"></div><p id="hint" hidden></p><div id="tip" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
